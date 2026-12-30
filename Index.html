@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MASHTECH 777 | Architecting Intelligence. Securing Infrastructure.</title>
+  <meta name="description" content="MashTech 777 (Pty) Ltd — Zero-Trust RMM & EDR (ODIN™ v5.0), POPIA Threat Audits (HEIMDALL™ v2.5), Field Systems Engineering, and Custom AI Architecture in Durban, KwaZulu-Natal." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.https://googleapis.com" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#060709',
+              900: '#0b0d11',
+              850: '#101319',
+              800: '#161b24',
+              700: '#222936',
+            },
+            platinum: {
+              100: '#f4f6f8',
+              200: '#dce1e7',
+              300: '#b4bec9',
+              400: '#8491a1',
+              500: '#5a6675',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060709;
+      color: #f4f6f8;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .card-surface {
+      background: linear-gradient(145deg, rgba(16, 19, 25, 0.96), rgba(10, 12, 16, 0.98));
+      border: 1px solid rgba(180, 190, 201, 0.14);
+    }
+    .card-surface:hover {
+      border-color: rgba(180, 190, 201, 0.28);
+    }
+    .spot-uv-text {
+      background: linear-gradient(135deg, #ffffff 0%, #cfd6df 50%, #8e99a8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hairline-grid > div {
+      border-color: rgba(180, 190, 201, 0.14);
+    }
+    input[type="range"] {
+      accent-color: #38bdf8;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+    .chart-bar { transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="antialiased selection:bg-sky-400 selection:text-obsidian-950">
+
+    <!-- TOP DUAL-MODE & NOC DISPATCH BAR (NinjaOne IT | MSP Style) -->
+  <div class="bg-obsidian-950 border-b border-white/10 text-[11px] font-mono text-platinum-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between min-h-[38px] py-1 gap-2">
+      <div class="flex items-center gap-1">
+        <button type="button" onclick="setCopyMode('business')" id="copyBtn-business" class="px-2.5 py-1 rounded bg-sky-400/15 border border-sky-400/40 text-sky-300 font-bold tracking-wider transition">
+          BUSINESS VIEW
+        </button>
+        <span class="text-platinum-500 px-1">|</span>
+        <button type="button" onclick="setCopyMode('engineer')" id="copyBtn-engineer" class="px-2.5 py-1 rounded border border-transparent text-platinum-400 hover:text-white tracking-wider transition">
+          ENGINEER SPECS
+        </button>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden md:inline-flex items-center gap-2 text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          ODIN™ v5.0 ONLINE
+        </span>
+        <a href="tel:0828837718" class="hover:text-white transition">082 883 7718</a>
+        <a href="https://wa.me/27828837718?text=Hi%20Vusi%20(MashTech%20777)%2C%20I%27d%20like%20to%20book%20a%20HEIMDALL%20audit%20or%20consultation." target="_blank" rel="noopener" class="text-emerald-400 hover:underline font-semibold">WHATSAPP →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTERPRISE TABBED HEADER -->
+  <header class="sticky top-0 z-50 bg-obsidian-950/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button type="button" onclick="openTab('overview')" class="flex items-center gap-3 text-left group shrink-0">
+        <svg class="w-8 h-8 sm:w-9 sm:h-9 text-platinum-100 group-hover:text-sky-400 transition" viewBox="0 0 48 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 34V6L16 20L28 6V12H44L31 34H25L35 16H24L16 25.5L9 17.5V34H4Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter"/>
+        </svg>
+        <div>
+          <div class="font-bold tracking-[0.16em] text-sm sm:text-base text-white">MASHTECH <span class="text-platinum-300">777</span></div>
+          <div class="text-[9px] font-mono tracking-[0.18em] text-platinum-400 uppercase hidden sm:block">Enterprise RMM &amp; Systems Studio</div>
+        </div>
+      </button>
+
+      <!-- Desktop Multi-Tab Navigation -->
+      <nav class="hidden xl:flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider">
+        <button type="button" onclick="openTab('overview')" data-tab="overview" class="nav-tab px-3 py-2 rounded bg-white/10 text-white font-bold transition">Overview</button>
+        <button type="button" onclick="openTab('pillars')" data-tab="pillars" class="nav-tab px-3 py-2 rounded text-platinum-300 hover:text-white hover:bg-white/5 transition">Platform &amp; Field</button>
+        <button type="button" onclick="openTab('sectors')" data-tab="sectors" class="nav-tab px-3 py-2 rounded text-platinum-300 hover:text-white hover:bg-white/5 transition">KZN Verticals</button>
+        <button type="button" onclick="openTab('simulator')" data-tab="simulator" class="nav-tab px-3 py-2 rounded text-platinum-300 hover:text-white hover:bg-white/5 transition">HEIMDALL™ &amp; Pricing</button>
+        <button type="button" onclick="openTab('ventures')" data-tab="ventures" class="nav-tab px-3 py-2 rounded text-platinum-300 hover:text-white hover:bg-white/5 transition">Ventures &amp; Demos</button>
+        <button type="button" onclick="openTab('architect')" data-tab="architect" class="nav-tab px-3 py-2 rounded text-platinum-300 hover:text-white hover:bg-white/5 transition">Architect</button>
+      </nav>
+
+      <!-- Right CTA + Mobile Menu Toggle -->
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="openTab('architect', 'audit')" class="bg-sky-400 hover:bg-sky-300 text-obsidian-950 font-mono font-bold text-[11px] sm:text-xs px-3.5 py-2 rounded transition">
+          FREE 5s AUDIT
+        </button>
+        <button type="button" onclick="toggleMobileDrawer()" aria-label="Open Navigation Menu" class="xl:hidden p-2 rounded border border-white/15 bg-obsidian-900 hover:bg-obsidian-800 text-white transition">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Mobile Tab Pill Strip -->
+    <div class="xl:hidden border-t border-white/10 bg-obsidian-900/90 px-3 py-2 overflow-x-auto flex items-center gap-2 font-mono text-[11px] whitespace-nowrap">
+      <button type="button" onclick="openTab('overview')" data-tab="overview" class="nav-tab px-3 py-1.5 rounded bg-white/10 text-white font-bold">Overview</button>
+      <button type="button" onclick="openTab('pillars')" data-tab="pillars" class="nav-tab px-3 py-1.5 rounded text-platinum-300">Platform &amp; Field</button>
+      <button type="button" onclick="openTab('sectors')" data-tab="sectors" class="nav-tab px-3 py-1.5 rounded text-platinum-300">KZN Verticals</button>
+      <button type="button" onclick="openTab('simulator')" data-tab="simulator" class="nav-tab px-3 py-1.5 rounded text-platinum-300">HEIMDALL™ &amp; Pricing</button>
+      <button type="button" onclick="openTab('ventures')" data-tab="ventures" class="nav-tab px-3 py-1.5 rounded text-platinum-300">Ventures &amp; Demos</button>
+      <button type="button" onclick="openTab('architect')" data-tab="architect" class="nav-tab px-3 py-1.5 rounded text-platinum-300">Architect &amp; Audit</button>
+    </div>
+
+    <!-- NinjaOne-Style Slide-Down Enterprise Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden xl:hidden bg-obsidian-950 border-t border-white/15 px-5 py-6 space-y-5 shadow-2xl">
+      <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-platinum-400">ENTERPRISE MODULES &amp; VIEWS</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs">
+        <button type="button" onclick="openTab('overview'); toggleMobileDrawer();" class="p-3 rounded bg-obsidian-900 border border-white/10 text-left hover:border-sky-400/50">
+          <div class="text-white font-bold">01 // Command Overview</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-0.5">Live ODIN™ v5.0 &amp; HEIMDALL™ v2.5 Console</div>
+        </button>
+        <button type="button" onclick="openTab('pillars'); toggleMobileDrawer();" class="p-3 rounded bg-obsidian-900 border border-white/10 text-left hover:border-sky-400/50">
+          <div class="text-white font-bold">02 // Platform &amp; Field</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-0.5">POS/Forecourt Hardware, VLANs &amp; Autonomous RMM</div>
+        </button>
+        <button type="button" onclick="openTab('sectors'); toggleMobileDrawer();" class="p-3 rounded bg-obsidian-900 border border-white/10 text-left hover:border-sky-400/50">
+          <div class="text-white font-bold">03 // KZN Verticals</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-0.5">SA-SAMS Schools, Medical POPIA &amp; Turnkey Rollouts</div>
+        </button>
+        <button type="button" onclick="openTab('simulator'); toggleMobileDrawer();" class="p-3 rounded bg-obsidian-900 border border-white/10 text-left hover:border-sky-400/50">
+          <div class="text-white font-bold">04 // HEIMDALL™ &amp; Pricing</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-0.5">100-Point Risk Matrix &amp; ZAR Endpoint Estimator</div>
+        </button>
+        <button type="button" onclick="openTab('ventures'); toggleMobileDrawer();" class="p-3 rounded bg-obsidian-900 border border-white/10 text-left hover:border-sky-400/50">
+          <div class="text-white font-bold">05 // Ventures &amp; Live Demos</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-0.5">MashTech BioCoach™, Telemetry Engine &amp; IBE JV</div>
+        </button>
+        <button type="button" onclick="openTab('architect'); toggleMobileDrawer();" class="p-3 rounded bg-obsidian-900 border border-white/10 text-left hover:border-sky-400/50">
+          <div class="text-white font-bold">06 // Architect &amp; Audit Dispatch</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-0.5">Vodacom L3 Pedigree, vCard &amp; Direct Booking</div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: OVERVIEW TAB -->
+  <section id="overview" data-view="overview" class="tab-view pt-10 pb-16 lg:pt-16 lg:pb-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+
+      <!-- Left Column: Brand Statement & Card Pillars -->
+      <div class="lg:col-span-7 space-y-7">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded border border-white/15 bg-white/[0.03] text-[11px] font-mono text-platinum-300">
+          <span>MASHTECH 777 (PTY) LTD</span>
+          <span class="text-platinum-500">|</span>
+          <span class="text-sky-400">DURBAN & KZN • ZERO-DOWNTIME ENGINEERING</span>
+        </div>
+
+        <h1 id="heroHeadline" class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.08] spot-uv-text">
+          ARCHITECTING INTELLIGENCE.<br/>
+          SECURING INFRASTRUCTURE.
+        </h1>
+
+        <p class="text-sm sm:text-base text-platinum-300 max-w-2xl leading-relaxed">
+          <span class="biz-copy">We keep your office computers, Wi-Fi, and point-of-sale systems running smoothly—while protecting your learner, patient, and client records from hackers and POPIA fines. One simple monthly price, backed by fast local support in Durban and KZN.</span><span class="eng-copy hidden">Engineered with <strong class="text-white">carrier-grade L3 DevOps/SQL discipline</strong> and <strong class="text-white">hands-on KZN field systems expertise</strong>—combining physical POS/forecourt &amp; network infrastructure with proprietary <strong class="text-white">Zero-Trust RMM &amp; EDR (ODIN™ v5.0)</strong>, <strong class="text-white">POPIA threat audits (HEIMDALL™ v2.5)</strong>, and <strong class="text-white">custom AI systems</strong>.</span>
+        </p>
+
+        <!-- Dual Action Doors (Planned Audit vs Urgent Field Dispatch) -->
+        <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+          <a href="javascript:void(0)" onclick="openTab('architect', 'audit')" class="inline-flex items-center justify-center gap-2 bg-sky-400 hover:bg-sky-300 text-obsidian-950 font-bold px-6 py-3.5 rounded text-sm transition">
+            <span>Schedule Free HEIMDALL™ USB Audit</span>
+            <span>→</span>
+          </a>
+          <a href="https://wa.me/27828837718?text=URGENT%20FIELD%20%2F%20INCIDENT%20DISPATCH%3A%20Hi%20Vusi%2C%20we%20need%20immediate%20technical%20assistance." target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-obsidian-850 hover:bg-obsidian-800 border border-white/15 text-platinum-100 font-mono text-xs sm:text-sm px-6 py-3.5 rounded transition">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span>Urgent Field / Incident Dispatch</span>
+          </a>
+        </div>
+
+        <!-- Business Card 2x2 Matrix Replica -->
+        <div class="pt-4">
+          <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-platinum-400 mb-2.5">CORE ENGINEERING MANDATE</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 border border-white/15 rounded-lg overflow-hidden bg-obsidian-900/90 hairline-grid">
+            <div class="p-4 border-b sm:border-r border-white/15">
+              <div class="text-xs font-mono text-sky-400 mb-1">01 //</div>
+              <div class="font-semibold text-sm text-white"><span class="biz-copy">Smart Business Apps &amp; AI</span><span class="eng-copy hidden">Custom AI &amp; App Engineering</span></div>
+              <div class="text-xs text-platinum-400 mt-1"><span class="biz-copy">Custom software and gym/office tools that run locally without wasting mobile data.</span><span class="eng-copy hidden">On-premise &amp; cloud intelligent engines, biometric analytics &amp; automated workflows.</span></div>
+            </div>
+            <div class="p-4 border-b border-white/15">
+              <div class="text-xs font-mono text-emerald-400 mb-1">02 //</div>
+              <div class="font-semibold text-sm text-white"><span class="biz-copy">POPIA &amp; Ransomware Protection</span><span class="eng-copy hidden">Cybersecurity &amp; Threat Audits</span></div>
+              <div class="text-xs text-platinum-400 mt-1"><span class="biz-copy">Free 5-second USB health check to find exposed files and lock down your PCs against viruses.</span><span class="eng-copy hidden">Zero-write USB POPIA diagnostics, Ransomware Canaries &amp; Zero-Trust endpoint lockdown.</span></div>
+            </div>
+            <div class="p-4 border-b sm:border-b-0 sm:border-r border-white/15">
+              <div class="text-xs font-mono text-amber-400 mb-1">03 //</div>
+              <div class="font-semibold text-sm text-white"><span class="biz-copy">24/7 IT Care &amp; On-Site Repairs</span><span class="eng-copy hidden">Predictive RMM &amp; Field Systems</span></div>
+              <div class="text-xs text-platinum-400 mt-1"><span class="biz-copy">We spot failing hard drives before they crash, fix issues remotely in minutes, and come out on-site in KZN.</span><span class="eng-copy hidden">24/7 ODIN™ telemetry, SMART drive alerts, POS/forecourt hardware &amp; VLAN networking.</span></div>
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-mono text-purple-400 mb-1">04 //</div>
+              <div class="font-semibold text-sm text-white"><span class="biz-copy">Networks, Servers &amp; Web Systems</span><span class="eng-copy hidden">Full-Stack Web &amp; Cloud Systems</span></div>
+              <div class="text-xs text-platinum-400 mt-1"><span class="biz-copy">Reliable office networks, automatic file backups, and high-speed business web platforms.</span><span class="eng-copy hidden">High-concurrency FastAPI/PostgreSQL backends, SQL optimization &amp; cryptographic ledgers.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Live Product Console (ODIN v5.0 vs HEIMDALL v2.5) -->
+      <div class="lg:col-span-5">
+        <div class="card-surface rounded-xl overflow-hidden shadow-2xl">
+          <!-- Console Window Bar -->
+          <div class="bg-obsidian-950 px-4 py-3 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-[11px] text-platinum-400">mashtech-noc // telemetry</span>
+            </div>
+            <div class="flex gap-1 bg-obsidian-900 p-0.5 rounded border border-white/10 font-mono text-[10px]">
+              <button type="button" onclick="switchHeroConsole('odin')" id="tabOdinBtn" class="px-2.5 py-1 rounded bg-sky-400 text-obsidian-950 font-bold transition">ODIN™ v5.0</button>
+              <button type="button" onclick="switchHeroConsole('heimdall')" id="tabHeimdallBtn" class="px-2.5 py-1 rounded text-platinum-300 hover:text-white transition">HEIMDALL™ v2.5</button>
+            </div>
+          </div>
+
+          <!-- View A: ODIN v5.0.0-SUPREME HUD -->
+          <div id="consoleOdinView" class="p-5 space-y-4 font-mono text-xs">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[10px] text-sky-400 uppercase tracking-wider"><span class="biz-copy">24/7 REMOTE MONITORING &amp; PROTECTION</span><span class="eng-copy hidden">ZERO-TRUST RMM &amp; EDR ENGINE</span></div>
+                <div class="text-sm font-bold text-white font-sans">ODIN™ v5.0.0-SUPREME</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px]">
+                HMAC-SHA256 ARMED
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="bg-obsidian-950 p-2.5 rounded border border-white/10">
+                <div class="text-white font-bold text-sm">R0.00</div>
+                <div class="text-[10px] text-platinum-400">3rd-Party SaaS Tax</div>
+              </div>
+              <div class="bg-obsidian-950 p-2.5 rounded border border-white/10">
+                <div class="text-sky-400 font-bold text-sm">15</div>
+                <div class="text-[10px] text-platinum-400">Auto Playbooks</div>
+              </div>
+              <div class="bg-obsidian-950 p-2.5 rounded border border-white/10">
+                <div class="text-emerald-400 font-bold text-sm">72h</div>
+                <div class="text-[10px] text-platinum-400">POPIA SLA Clock</div>
+              </div>
+            </div>
+
+            <!-- Live Fleet Health & Patch Compliance Visualization -->
+            <div class="p-3 rounded bg-obsidian-950 border border-white/10 space-y-2.5">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="text-platinum-400 uppercase">FLEET HEALTH &amp; PATCH COMPLIANCE</span>
+                <span class="text-emerald-400 font-bold">98.4% HEALTHY</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-obsidian-800 overflow-hidden flex gap-0.5">
+                <div class="bg-emerald-400 h-full" style="width: 84%"></div>
+                <div class="bg-sky-400 h-full" style="width: 12%"></div>
+                <div class="bg-amber-400 h-full" style="width: 3%"></div>
+                <div class="bg-rose-500 h-full" style="width: 1%"></div>
+              </div>
+              <div class="flex justify-between text-[9px] text-platinum-500">
+                <span>● Patched (84%)</span>
+                <span>● Hardened (12%)</span>
+                <span>● Queued (3%)</span>
+                <span>● Alert (1%)</span>
+              </div>
+            </div>
+            <div class="space-y-2 text-[11px]">
+              <div class="p-2.5 rounded bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                <span class="text-platinum-300"><span class="biz-copy">Bank-Grade Remote Security</span><span class="eng-copy hidden">Anti-Replay Job Signing</span></span>
+                <span class="text-emerald-400"><span class="biz-copy">2-STEP VERIFIED</span><span class="eng-copy hidden">NONCE + TOTP 2FA</span></span>
+              </div>
+              <div class="p-2.5 rounded bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                <span class="text-platinum-300"><span class="biz-copy">Fake-Link &amp; Virus Shield</span><span class="eng-copy hidden">ClickFix &amp; PowerShell v2.0</span></span>
+                <span class="text-sky-400">HARDENED / BLOCKED</span>
+              </div>
+              <div class="p-2.5 rounded bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                <span class="text-platinum-300"><span class="biz-copy">Unauthorized Remote Access</span><span class="eng-copy hidden">Rogue RMM (AnyDesk/TV)</span></span>
+                <span class="text-amber-400">TRIPWIRE ACTIVE</span>
+              </div>
+              <div class="p-2.5 rounded bg-obsidian-950/90 border border-white/10 flex items-center justify-between">
+                <span class="text-platinum-300"><span class="biz-copy">Automated Safety Lock</span><span class="eng-copy hidden">Velocity Circuit-Breaker</span></span>
+                <span class="text-purple-400">&lt;10 JOBS / 60s GUARD</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-platinum-400">
+              <span>Agent Footprint: <strong class="text-white">SYSTEM Scheduled Task</strong></span>
+              <a href="javascript:void(0)" onclick="openTab('simulator')" class="text-sky-400 hover:underline">Calculate SLA →</a>
+            </div>
+          </div>
+
+          <!-- View B: HEIMDALL v2.5.0-ENTERPRISE Audit Output -->
+          <div id="consoleHeimdallView" class="hidden p-5 space-y-4 font-mono text-xs">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-[10px] text-amber-400 uppercase tracking-wider">ZERO-WRITE USB AUDIT ENGINE</div>
+                <div class="text-sm font-bold text-white font-sans">HEIMDALL™ v2.5.0-ENTERPRISE</div>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-rose-500/15 border border-rose-500/40 text-rose-400 text-[10px] font-bold">
+                SAMPLE SCORE: 35/100
+              </span>
+            </div>
+
+            <div class="space-y-2 text-[11px]">
+              <div class="p-2.5 rounded bg-rose-950/25 border border-rose-500/30">
+                <div class="flex justify-between text-rose-400 font-bold">
+                  <span>[CRITICAL -30] Exposed .mdb / .bak DB</span>
+                  <span>POPIA</span>
+                </div>
+                <div class="text-platinum-400 mt-0.5">Trigger: RAID-1 NAS Backup & ODIN Canary Guard</div>
+              </div>
+
+              <div class="p-2.5 rounded bg-rose-950/25 border border-rose-500/30">
+                <div class="flex justify-between text-rose-400 font-bold">
+                  <span>[CRITICAL -25] Masqueraded Process</span>
+                  <span>EDR</span>
+                </div>
+                <div class="text-platinum-400 mt-0.5">Trigger: Host Isolation & Full EDR Sweep</div>
+              </div>
+
+              <div class="p-2.5 rounded bg-amber-950/25 border border-amber-500/30">
+                <div class="flex justify-between text-amber-400 font-bold">
+                  <span>[HIGH -20] Open Non-Admin SMB Share</span>
+                  <span>LAN</span>
+                </div>
+                <div class="text-platinum-400 mt-0.5">Trigger: MikroTik 4-VLAN Segmentation</div>
+              </div>
+
+              <div class="p-2.5 rounded bg-obsidian-950 border border-white/10 flex justify-between">
+                <span class="text-platinum-300">Host C:\ Disk Writes</span>
+                <span class="text-emerald-400 font-bold">0 BYTES (USB ISOLATED)</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-platinum-400">
+              <span>Output: <strong class="text-white">HTML Cert + JSON ODIN Import</strong></span>
+              <a href="javascript:void(0)" onclick="openTab('architect', 'audit')" class="text-amber-400 hover:underline">Run On Your Site →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- INFINITE STANDARDS & ARCHITECTURE TICKER -->
+    <div class="mt-14 pt-6 border-t border-white/10 overflow-hidden relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-3 text-[10px] font-mono uppercase tracking-[0.22em] text-platinum-500">
+        VERIFIED PROTOCOLS, COMPLIANCE &amp; PRODUCTION STACK
+      </div>
+      <div class="animate-marquee"><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>POPIA 24H / 72H TELEMETRY</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>HMAC-SHA256 ANTI-REPLAY</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>RFC-6238 TOTP 2FA</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>SA-SAMS .MDB PROTECTION</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>MIKROTIK 4-VLAN ISOLATION</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>FASTAPI + SQLITE WAL</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>POSTGRESQL + WEBSOCKETS</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>0-BYTE USB HOST FOOTPRINT</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>VODACOM SIEBEL L3 PEDIGREE</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>KZN FIELD SYSTEMS DISPATCH</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>POPIA 24H / 72H TELEMETRY</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>HMAC-SHA256 ANTI-REPLAY</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>RFC-6238 TOTP 2FA</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>SA-SAMS .MDB PROTECTION</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>MIKROTIK 4-VLAN ISOLATION</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>FASTAPI + SQLITE WAL</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>POSTGRESQL + WEBSOCKETS</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>0-BYTE USB HOST FOOTPRINT</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>VODACOM SIEBEL L3 PEDIGREE</span><span class="px-3.5 py-1.5 rounded border border-white/10 bg-obsidian-900/90 text-platinum-300 font-mono text-[11px] tracking-wider mx-2 flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>KZN FIELD SYSTEMS DISPATCH</span></div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THREE-LAYER FULL-STACK CAPABILITIES (FIELD + RMM + AI) -->
+  <section id="pillars" data-view="pillars" class="tab-view hidden py-14 lg:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-sky-400 mb-2">FULL-SPECTRUM SYSTEMS ENGINEERING</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight"><span class="biz-copy">Complete IT Care: From Your Office Cables to Cloud Security</span><span class="eng-copy hidden">Physical Field Hardware Meets Zero-Downtime Cloud Ops</span></h2>
+        <p class="text-sm sm:text-base text-platinum-300 mt-3">
+          Most IT providers only remote into desktops. MashTech 777 brings <strong class="text-white">live telecom L3 DevOps/SQL discipline</strong> and <strong class="text-white">hands-on KZN field systems engineering</strong>—from forecourt POS controllers and structured racks to custom Python/FastAPI security engines.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Layer 1: Field Systems Engineering -->
+        <div class="card-surface rounded-xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-4">
+              <span class="text-amber-400">LAYER 01 // PHYSICAL & FIELD</span>
+              <span class="text-platinum-500">KZN ON-SITE</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3"><span class="biz-copy">On-Site Hardware, Wi-Fi &amp; Point-of-Sale Support</span><span class="eng-copy hidden">Field Systems &amp; POS / Forecourt Infrastructure</span></h3>
+            <p class="text-sm text-platinum-300 leading-relaxed mb-5">
+              Hands-on diagnostics and commissioning of retail back-office systems, fuel forecourt automation links, serial/loop communications, Hikvision UPS power failover, and structured 6U network cabinets.
+            </p>
+          </div>
+          <ul class="space-y-2 text-xs font-mono text-platinum-300 border-t border-white/10 pt-4">
+            <li>• MikroTik 4-VLAN Traffic Isolation</li>
+            <li>• RAID-1 Enterprise NAS & UPS Failover</li>
+            <li>• Turnkey Rollouts (with IBE Computer Solutions)</li>
+          </ul>
+        </div>
+
+        <!-- Layer 2: ODIN & HEIMDALL RMM/EDR -->
+        <div class="card-surface rounded-xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-4">
+              <span class="text-sky-400">LAYER 02 // RMM & EDR</span>
+              <span class="text-platinum-500">24/7 AUTONOMOUS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3"><span class="biz-copy">24/7 Computer Care &amp; POPIA Data Protection</span><span class="eng-copy hidden">Zero-Trust Managed IT &amp; POPIA Compliance</span></h3>
+            <p class="text-sm text-platinum-300 leading-relaxed mb-5">
+              24/7 predictive SMART storage monitoring, SAST overnight OS & third-party patching, Ransomware Canary tripwires, and cryptographic remote remediation—with zero third-party RMM licensing bloat.
+            </p>
+          </div>
+          <ul class="space-y-2 text-xs font-mono text-platinum-300 border-t border-white/10 pt-4">
+            <li>• ODIN™ v5.0.0-SUPREME Autonomous RMM</li>
+            <li>• HEIMDALL™ v2.5.0 Zero-Write USB Audits</li>
+            <li>• Monthly Executive SLA & POPIA PDF Reports</li>
+          </ul>
+        </div>
+
+        <!-- Layer 3: Custom AI & Software -->
+        <div class="card-surface rounded-xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-4">
+              <span class="text-emerald-400">LAYER 03 // AI & SOFTWARE</span>
+              <span class="text-platinum-500">BESPOKE SYSTEMS</span>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3"><span class="biz-copy">Custom Software &amp; Local Wi-Fi Business Tools</span><span class="eng-copy hidden">Custom AI, SQL &amp; On-Premise Edge Platforms</span></h3>
+            <p class="text-sm text-platinum-300 leading-relaxed mb-5">
+              Bespoke multi-tenant web applications, local Wi-Fi LAN platforms requiring zero member mobile data, and high-concurrency SQL/FastAPI backends architected for zero-downtime reliability.
+            </p>
+          </div>
+          <ul class="space-y-2 text-xs font-mono text-platinum-300 border-t border-white/10 pt-4">
+            <li>• MashTech BioCoach™ Gym AI Engine</li>
+            <li>• High-Concurrency WebSocket & SQL Systems</li>
+            <li>• Offline-First Local Server Architecture</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 pt-10 border-t border-white/10 font-mono">
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-2xl sm:text-3xl font-extrabold text-sky-400">85%+</div>
+          <div class="text-xs text-white font-sans font-semibold mt-1">Remote Fault Resolution</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-1">Resolved in minutes via HMAC-signed shell without disrupting staff.</div>
+        </div>
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">5 Sec</div>
+          <div class="text-xs text-white font-sans font-semibold mt-1">Zero-Write USB Audit</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-1">HEIMDALL™ scans POPIA, SMART &amp; SMB exposure with 0 bytes written.</div>
+        </div>
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">30+ Seats</div>
+          <div class="text-xs text-white font-sans font-semibold mt-1">Turnkey VLAN &amp; Lab Rollouts</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-1">Full 6U rack, MikroTik 4-VLAN, RAID-1 NAS &amp; UPS commissioning.</div>
+        </div>
+        <div class="card-surface rounded-xl p-5">
+          <div class="text-2xl sm:text-3xl font-extrabold text-white">R0.00</div>
+          <div class="text-xs text-white font-sans font-semibold mt-1">3rd-Party RMM License Tax</div>
+          <div class="text-[11px] text-platinum-400 font-sans mt-1">100% proprietary ODIN™ v5.0 stack keeps client SLAs predictable.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: KZN VERTICAL SWITCHER -->
+  <section id="sectors" data-view="sectors" class="tab-view hidden py-14 lg:py-20 bg-obsidian-900/50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-emerald-400 mb-2">KWAZULU-NATAL DEPLOYMENT PROFILES</div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Engineered for High-Accountability Environments</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <button type="button" onclick="selectSector('education')" id="secBtn-education" class="sec-btn px-3.5 py-2 rounded bg-platinum-100 text-obsidian-950 font-bold transition">Schools & Labs</button>
+          <button type="button" onclick="selectSector('healthcare')" id="secBtn-healthcare" class="sec-btn px-3.5 py-2 rounded bg-obsidian-850 border border-white/15 text-platinum-300 hover:text-white transition">Medical & Legal</button>
+          <button type="button" onclick="selectSector('retail')" id="secBtn-retail" class="sec-btn px-3.5 py-2 rounded bg-obsidian-850 border border-white/15 text-platinum-300 hover:text-white transition">Retail & Forecourts</button>
+          <button type="button" onclick="selectSector('turnkey')" id="secBtn-turnkey" class="sec-btn px-3.5 py-2 rounded bg-obsidian-850 border border-white/15 text-platinum-300 hover:text-white transition">Turnkey Rollouts</button>
+        </div>
+      </div>
+
+      <div id="sectorDisplay" class="card-surface rounded-xl p-7 sm:p-9"></div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INTERACTIVE HEIMDALL RISK MATRIX + ZAR SLA CALCULATOR -->
+  <section id="simulator" data-view="simulator" class="tab-view hidden py-14 lg:py-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-sky-400 mb-2">DIAGNOSTIC & COMMERCIAL TRANSPARENCY</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight"><span class="biz-copy">Check Your POPIA Risk &amp; See Your Monthly Price</span><span class="eng-copy hidden">Simulate Your POPIA Risk Score &amp; Monthly SLA</span></h2>
+        <p class="text-sm sm:text-base text-platinum-300 mt-3">
+          Toggle common vulnerabilities detected by <strong class="text-white">HEIMDALL™ v2.5.0</strong> on the left, and calculate your exact monthly <strong class="text-white">ODIN™ v5.0</strong> managed coverage on the right.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Interactive HEIMDALL Matrix -->
+        <div class="lg:col-span-7 card-surface rounded-xl p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+            <div>
+              <div class="text-[11px] font-mono text-amber-400">HEIMDALL™ v2.5.0 DETERMINISTIC MATRIX</div>
+              <div class="text-base font-bold text-white"><span class="biz-copy">Tick Any Issue Below to See How We Fix It</span><span class="eng-copy hidden">Select Findings to Preview Automated Triggers</span></div>
+            </div>
+            <div class="text-right font-mono">
+              <div class="text-[10px] text-platinum-400">SIMULATED SCORE</div>
+              <div id="heimdallScoreDisplay" class="text-2xl font-extrabold text-emerald-400">100 / 100</div>
+            </div>
+          </div>
+
+          <div id="heimdallChecksList" class="space-y-2.5 text-xs"></div>
+          <!-- Dynamic Risk Exposure Bar -->
+          <div class="p-3.5 rounded-lg bg-obsidian-950 border border-white/10 space-y-2 font-mono">
+            <div class="flex justify-between text-[10px]">
+              <span class="text-platinum-400">REAL-TIME POPIA EXPOSURE INDEX</span>
+              <span id="heimdallRiskLabel" class="text-emerald-400 font-bold">LOW RISK (0% EXPOSURE)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-obsidian-800 overflow-hidden">
+              <div id="heimdallRiskBar" class="chart-bar h-full bg-emerald-400" style="width: 8%"></div>
+            </div>
+          </div>
+
+          <div id="heimdallTriggerSummary" class="p-3.5 rounded bg-obsidian-950 border border-white/10 font-mono text-xs text-platinum-300">
+            Baseline clean (100/100). Tick any vulnerability above to view the exact automated remediation trigger.
+          </div>
+        </div>
+
+        <!-- Right: Interactive ZAR SLA Calculator -->
+        <div class="lg:col-span-5 card-surface rounded-xl p-6 sm:p-7 space-y-6">
+          <div class="border-b border-white/10 pb-4">
+            <div class="text-[11px] font-mono text-sky-400">PREDICTABLE PER-ENDPOINT BILLING</div>
+            <div class="text-lg font-bold text-white"><span class="biz-copy">Instant Monthly Price Calculator</span><span class="eng-copy hidden">Monthly SLA Investment Estimator</span></div>
+          </div>
+
+          <div class="space-y-2">
+            <label class="block text-xs font-mono text-platinum-400">1. Select SLA Tier</label>
+            <div class="grid grid-cols-3 gap-2 font-mono text-xs">
+              <button type="button" onclick="setCalcTier(180, 'Institutional & Lab Care')" id="tierBtn-180" class="tier-btn p-2.5 rounded border border-white/15 bg-obsidian-950 text-left hover:border-white/40 transition">
+                <div class="font-bold text-white">R180</div>
+                <div class="text-[10px] text-platinum-400">Schools/Labs</div>
+              </button>
+              <button type="button" onclick="setCalcTier(200, 'Business Standard SLA')" id="tierBtn-200" class="tier-btn p-2.5 rounded border-2 border-sky-400 bg-sky-400/10 text-left transition">
+                <div class="font-bold text-sky-400">R200</div>
+                <div class="text-[10px] text-platinum-200">SME / Retail</div>
+              </button>
+              <button type="button" onclick="setCalcTier(250, 'Enterprise POPIA & Priority')" id="tierBtn-250" class="tier-btn p-2.5 rounded border border-white/15 bg-obsidian-950 text-left hover:border-white/40 transition">
+                <div class="font-bold text-white">R250</div>
+                <div class="text-[10px] text-platinum-400">Medical/Legal</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between text-xs font-mono">
+              <span class="text-platinum-400">2. Managed Workstations / PCs</span>
+              <span id="calcPcLabel" class="text-white font-bold">15 Endpoints</span>
+            </div>
+            <input type="range" id="calcPcSlider" min="5" max="100" step="1" value="15" oninput="updateSlaCalc()" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[10px] font-mono text-platinum-500">
+              <span>5 PCs</span>
+              <span>30 PCs</span>
+              <span>60 PCs</span>
+              <span>100 PCs</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded bg-obsidian-950 border border-white/10 space-y-2 font-mono">
+            <div class="flex justify-between text-xs text-platinum-400">
+              <span id="calcTierName">Business Standard SLA</span>
+              <span id="calcRateText">15 × R200</span>
+            </div>
+            <div class="flex items-baseline justify-between pt-2 border-t border-white/10">
+              <span class="text-xs text-platinum-300">Monthly Total (Excl. VAT)</span>
+              <span id="calcTotalExcl" class="text-2xl font-extrabold text-white">R 3,000</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-emerald-400">
+              <span>Remote Helpdesk &amp; Overnight Patching</span>
+              <span>INCLUDED (R0)</span>
+            </div>
+          </div>
+
+          <a href="javascript:void(0)" onclick="prefillAuditFromCalc(); openTab('architect', 'audit')" class="block w-full text-center bg-sky-400 hover:bg-sky-300 text-obsidian-950 font-mono font-bold text-xs py-3.5 rounded transition">
+            LOCK IN QUOTE WITH FREE USB AUDIT →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- SECTION 5: PROPRIETARY VENTURES & ENGINEERING PORTFOLIO -->
+  <section id="ventures" data-view="ventures" class="tab-view hidden py-14 lg:py-20 bg-obsidian-900/50 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <div class="text-[11px] font-mono uppercase tracking-[0.22em] text-purple-400 mb-2">PROPRIETARY PLATFORMS & SYSTEMS</div>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Built In-House. Deployed in the Field.</h2>
+        <p class="text-sm sm:text-base text-platinum-300 mt-3">
+          Beyond managed infrastructure, MashTech 777 architects vertical software products engineered for South African bandwidth, power, and operational realities.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 card-surface rounded-xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between font-mono text-xs mb-3">
+              <span class="text-emerald-400 font-bold">FLAGSHIP VERTICAL AI • ON-PREMISE LAN</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px]">v2.1</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-2">MashTech BioCoach™</h3>
+            <p class="text-sm text-platinum-300 leading-relaxed mb-5">
+              An <strong class="text-white">On-Premise Gym Wi-Fi Coaching & Biomechanical Engine</strong> deployed directly onto a club's reception PC. VIP members connect to gym Wi-Fi, scan a floor QR code, and unlock personalized coaching with <strong class="text-emerald-400">zero mobile data usage</strong> and <strong class="text-emerald-400">zero recurring cloud server fees</strong>.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs font-mono mb-6">
+              <div class="p-3 rounded bg-obsidian-950 border border-white/10">
+                <div class="text-white font-bold">Equipment-Mapped Floor</div>
+                <div class="text-platinum-400 mt-0.5">Calibrated to exact racks, bars & plates; includes Per-Side Plate Math Solver.</div>
+              </div>
+              <div class="p-3 rounded bg-obsidian-950 border border-white/10">
+                <div class="text-white font-bold">Spine-Safe Guardrails</div>
+                <div class="text-platinum-400 mt-0.5">Auto-swaps high-compression lifts for joint-safe alternatives in 1 tap.</div>
+              </div>
+              <div class="p-3 rounded bg-obsidian-950 border border-white/10">
+                <div class="text-white font-bold">Biometric & CNS Engine</div>
+                <div class="text-platinum-400 mt-0.5">Mifflin-St Jeor macros, Brzycki 1RM overload & RHR/sleep readiness.</div>
+              </div>
+              <div class="p-3 rounded bg-obsidian-950 border border-white/10">
+                <div class="text-white font-bold">3-Tier Floor RBAC</div>
+                <div class="text-platinum-400 mt-0.5">VIP Member, Floor Coach (Joint/Side sync) & Gym Owner inventory portals.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <span class="text-platinum-400">Pilot Model: <strong class="text-white">Annual Gym License / VIP Add-On</strong></span>
+            <div class="flex items-center gap-4"><a href="https://mashtech-biocoach.https://onrender.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 font-bold transition">Launch Live App ↗</a><a href="javascript:void(0)" onclick="openTab('architect', 'audit')" class="text-emerald-400 hover:underline font-bold">Book Gym Demo →</a></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="card-surface rounded-xl p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-2">
+                <span class="text-purple-400">HIGH-CONCURRENCY BACKEND ARCHITECTURE</span>
+                <span class="text-platinum-500">FastAPI + WS</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">Real-Time Telemetry & Cryptographic Ledger Engine</h3>
+              <p class="text-xs sm:text-sm text-platinum-300 leading-relaxed">
+                Full-stack asynchronous Python engine (<strong class="text-white">FastAPI, PostgreSQL/SQLite WAL, WebSockets</strong>) featuring live Chi-Square & Shannon entropy statistical auditing, HMAC-SHA256 signed digital vouchers, PBKDF2-HMAC authentication, and multi-agent stress simulation.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-[11px] font-mono text-platinum-400">
+              <div class="flex flex-wrap items-center justify-between gap-2"><span>High-concurrency telemetry, treasury caps &amp; CSV audit trails.</span><a href="https://elite-roulette-casino.https://onrender.com" target="_blank" rel="noopener" class="text-purple-300 hover:text-white font-bold underline">Live Engine Demo ↗</a></div>
+            </div>
+          </div>
+
+          <div class="card-surface rounded-xl p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between font-mono text-xs mb-2">
+                <span class="text-amber-400">STRATEGIC INFRASTRUCTURE DELIVERY</span>
+                <span class="text-platinum-500">KZN Turnkey</span>
+              </div>
+              <h3 class="text-lg font-bold text-white mb-2">MashTech 777 × IBE Computer Solutions</h3>
+              <p class="text-xs sm:text-sm text-platinum-300 leading-relaxed">
+                End-to-end 30+ seat lab and enterprise rollouts—combining full hardware procurement, 6U cabinet builds, PoE+ switching, MikroTik 4-VLAN segmentation, and RAID-1 NAS storage with zero-SaaS-cost <strong class="text-white">ODIN™ v5.0</strong> managed care.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-white/10 text-[11px] font-mono text-platinum-400">
+              Single point of accountability from bench burn-in to 24/7 SLA operations.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: FOUNDER & ARCHITECT DOSSIER + AUDIT BOOKING -->
+  <section id="architect" data-view="architect" class="tab-view hidden py-14 lg:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 card-surface rounded-xl p-7 sm:p-8 space-y-6">
+        <div class="flex items-center gap-4 border-b border-white/10 pb-5">
+          <div class="w-14 h-14 rounded-lg bg-obsidian-950 border border-white/20 flex items-center justify-center font-mono font-bold text-xl text-white">VK</div>
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-sky-400">FOUNDER & SYSTEMS ARCHITECT</div>
+            <h3 class="text-xl font-extrabold text-white">Vusi Khumalo</h3>
+            <div class="text-xs font-mono text-platinum-300">BSc Computer Science • Durban, KZN</div>
+          </div>
+        </div>
+
+        <p class="text-sm text-platinum-300 leading-relaxed">
+          Architected on a foundation of <strong class="text-white">carrier-grade zero-downtime systems operations</strong> and <strong class="text-white">hands-on KwaZulu-Natal field engineering</strong>—building resilient networks, debugging live production SQL/application stacks, and writing proprietary security and AI software from scratch.
+        </p>
+
+        <div class="space-y-2.5 text-xs font-mono">
+          <div class="text-[10px] uppercase tracking-widest text-platinum-400">VERIFIED PRODUCTION PEDIGREE</div>
+          <div class="p-3 rounded bg-obsidian-950 border border-white/10">
+            <div class="flex justify-between text-white font-bold">
+              <span>VODACOM • SIEBEL LIVE CRM</span>
+              <span class="text-sky-400">2016 – 2019 (L1 → L3)</span>
+            </div>
+            <div class="text-platinum-400 mt-1 font-sans">Progressed from L1 Systems Support Administrator to <strong class="text-platinum-200">L3 DevOps & SQL</strong> alongside the core development team on a live, zero-downtime enterprise telecom platform.</div>
+          </div>
+          <div class="p-3 rounded bg-obsidian-950 border border-white/10">
+            <div class="flex justify-between text-white font-bold">
+              <span>KZN FIELD SYSTEMS ENGINEERING</span>
+              <span class="text-amber-400">2022 – 2026 (~5 YRS)</span>
+            </div>
+            <div class="text-platinum-400 mt-1 font-sans">Mission-critical retail POS & fuel forecourt automation, serial/loop comms, controller hardware, and regional KZN rapid outage resolution.</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono pt-1">
+          <a href="tel:0828837718" class="p-3 rounded bg-obsidian-950 border border-white/10 hover:border-white/30 transition">
+            <div class="text-platinum-500 text-[10px]">DIRECT / WHATSAPP</div>
+            <div class="text-white font-semibold mt-0.5">082 883 7718</div>
+          </a>
+          <a href="mailto:vusik777@gmail.com" class="p-3 rounded bg-obsidian-950 border border-white/10 hover:border-white/30 transition">
+            <div class="text-platinum-500 text-[10px]">EMAIL</div>
+            <div class="text-white font-semibold mt-0.5 truncate">vusik777@gmail.com</div>
+          </a>
+          <a href="https://github.com" target="_blank" rel="noopener" class="p-3 rounded bg-obsidian-950 border border-white/10 hover:border-white/30 transition">
+            <div class="text-platinum-500 text-[10px]">GITHUB</div>
+            <div class="text-sky-400 font-semibold mt-0.5 truncate">mashtech-solutions ↗</div>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="p-3 rounded bg-obsidian-950 border border-white/10 hover:border-white/30 transition">
+            <div class="text-platinum-500 text-[10px]">LINKEDIN</div>
+            <div class="text-sky-400 font-semibold mt-0.5 truncate">mashobane-khumalo ↗</div>
+          </a>
+        </div>
+        <button type="button" onclick="downloadVCard()" class="w-full py-3 rounded border border-white/20 bg-obsidian-950 hover:bg-obsidian-800 text-xs font-mono font-bold text-platinum-100 transition">
+          ↓ DOWNLOAD EXECUTIVE VCARD (.VCF)
+        </button>
+      </div>
+
+      <!-- Right: Audit & Consultation Dispatch Form -->
+      <div id="audit" class="lg:col-span-7 card-surface rounded-xl p-7 sm:p-9">
+        <div class="mb-6">
+          <div class="text-xs font-mono uppercase tracking-[0.2em] text-emerald-400 mb-2">ZERO-OBLIGATION DIAGNOSTIC</div>
+          <h3 class="text-2xl font-bold text-white"><span class="biz-copy">Book Your Free 5-Second Computer &amp; POPIA Health Check</span><span class="eng-copy hidden">Request a Free 5-Second HEIMDALL™ USB Audit or Systems Consultation</span></h3>
+          <p class="text-sm text-platinum-300 mt-1.5">
+            Zero bytes written to your host machine. Receive an instant HTML POPIA &amp; Infrastructure Risk Certificate on site in Durban/KZN, or scope a custom AI / field deployment.
+          </p>
+        </div>
+
+        <form id="consultationForm" class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-mono text-platinum-400 mb-1.5">YOUR NAME &amp; TITLE *</label>
+            <input type="text" id="fName" required placeholder="e.g. Dr. Naidoo / Principal Mkhize" class="w-full bg-obsidian-950 border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-platinum-400 mb-1.5">ORGANIZATION / SCHOOL / GYM *</label>
+            <input type="text" id="fOrg" required placeholder="e.g. Berea Medical / High School" class="w-full bg-obsidian-950 border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-platinum-400 mb-1.5">PHONE / WHATSAPP *</label>
+            <input type="tel" id="fPhone" required placeholder="e.g. 082 000 0000" class="w-full bg-obsidian-950 border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-platinum-400 mb-1.5">LOCATION (DURBAN / KZN) *</label>
+            <input type="text" id="fLocation" required placeholder="e.g. Umhlanga, Pinetown, Berea, Bluff" class="w-full bg-obsidian-950 border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-platinum-400 mb-1.5">ENGAGEMENT SCOPE</label>
+            <select id="fScope" class="w-full bg-obsidian-950 border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400">
+              <option value="Free 5s HEIMDALL USB POPIA Audit">Free 5s HEIMDALL™ USB POPIA Audit</option>
+              <option value="Institutional & Lab Care SLA (R180/pc)">Institutional &amp; Lab Care SLA (R180/pc)</option>
+              <option value="Business Standard SLA (R200/pc)">Business Standard SLA (R200/pc)</option>
+              <option value="Enterprise POPIA & Priority SLA (R250/pc)">Enterprise POPIA &amp; Priority SLA (R250/pc)</option>
+              <option value="Turnkey Hardware, Rack & VLAN Rollout">Turnkey Hardware, Rack &amp; VLAN Rollout</option>
+              <option value="MashTech BioCoach Gym Wi-Fi Pilot">MashTech BioCoach™ Gym Wi-Fi Pilot</option>
+              <option value="Custom AI / Full-Stack System Build">Custom AI / Full-Stack System Build</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-mono text-platinum-400 mb-1.5">ESTIMATED ENDPOINTS / SEATS</label>
+            <input type="text" id="fSeats" value="15 Endpoints" class="w-full bg-obsidian-950 border border-white/15 rounded px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400" />
+          </div>
+
+          <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row gap-3">
+            <button type="submit" class="flex-1 bg-sky-400 hover:bg-sky-300 text-obsidian-950 font-mono font-bold text-xs py-3.5 px-5 rounded transition">
+              DISPATCH VIA WHATSAPP →
+            </button>
+            <button type="button" onclick="sendViaEmail()" class="bg-obsidian-950 hover:bg-obsidian-800 border border-white/20 text-platinum-100 font-mono font-bold text-xs py-3.5 px-5 rounded transition">
+              SEND VIA EMAIL
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+      <footer class="bg-obsidian-950 border-t border-white/10 py-10 text-xs font-mono text-platinum-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="grid md:grid-cols-4 gap-4 border-b border-white/10 pb-6">
+        <div class="border border-white/10 rounded-lg p-3.5 bg-obsidian-900/60">
+          <button type="button" onclick="toggleFooterAcc('fAcc1')" class="w-full flex items-center justify-between text-white font-bold">
+            <span>PLATFORMS</span><span id="icon-fAcc1" class="text-sky-400">+</span>
+          </button>
+          <div id="fAcc1" class="hidden md:block mt-3 space-y-2 text-[11px]">
+            <div><button type="button" onclick="openTab('overview')" class="hover:text-white">ODIN™ v5.0 Autonomous RMM</button></div>
+            <div><button type="button" onclick="openTab('simulator')" class="hover:text-white">HEIMDALL™ v2.5 USB Audit</button></div>
+            <div><button type="button" onclick="openTab('ventures')" class="hover:text-white">MashTech BioCoach™ AI</button></div>
+            <div><button type="button" onclick="openTab('ventures')" class="hover:text-white">Cryptographic Telemetry Engine</button></div>
+          </div>
+        </div>
+        <div class="border border-white/10 rounded-lg p-3.5 bg-obsidian-900/60">
+          <button type="button" onclick="toggleFooterAcc('fAcc2')" class="w-full flex items-center justify-between text-white font-bold">
+            <span>KZN SOLUTIONS</span><span id="icon-fAcc2" class="text-sky-400">+</span>
+          </button>
+          <div id="fAcc2" class="hidden md:block mt-3 space-y-2 text-[11px]">
+            <div><button type="button" onclick="openTab('sectors')" class="hover:text-white">Schools &amp; SA-SAMS Labs (R180)</button></div>
+            <div><button type="button" onclick="openTab('sectors')" class="hover:text-white">Medical &amp; Legal POPIA (R250)</button></div>
+            <div><button type="button" onclick="openTab('sectors')" class="hover:text-white">Retail &amp; Fuel Forecourts (R200)</button></div>
+            <div><button type="button" onclick="openTab('sectors')" class="hover:text-white">Turnkey Rollouts (× IBE)</button></div>
+          </div>
+        </div>
+        <div class="border border-white/10 rounded-lg p-3.5 bg-obsidian-900/60">
+          <button type="button" onclick="toggleFooterAcc('fAcc3')" class="w-full flex items-center justify-between text-white font-bold">
+            <span>SECURITY &amp; POPIA</span><span id="icon-fAcc3" class="text-sky-400">+</span>
+          </button>
+          <div id="fAcc3" class="hidden md:block mt-3 space-y-2 text-[11px]">
+            <div>POPIA 24h / 72h Breach Telemetry</div>
+            <div>HMAC-SHA256 Anti-Replay Signing</div>
+            <div>RFC-6238 TOTP 2FA Console</div>
+            <div>0-Byte Host Write USB Isolation</div>
+          </div>
+        </div>
+        <div class="border border-white/10 rounded-lg p-3.5 bg-obsidian-900/60">
+          <button type="button" onclick="toggleFooterAcc('fAcc4')" class="w-full flex items-center justify-between text-white font-bold">
+            <span>DIRECT DISPATCH</span><span id="icon-fAcc4" class="text-sky-400">+</span>
+          </button>
+          <div id="fAcc4" class="hidden md:block mt-3 space-y-2 text-[11px]">
+            <div><a href="tel:0828837718" class="hover:text-white">082 883 7718 (Durban / KZN)</a></div>
+            <div><a href="mailto:vusik777@gmail.com" class="hover:text-white">vusik777@gmail.com</a></div>
+            <div><a href="https://github.com/mashtech-solutions" target="_blank" rel="noopener" class="text-sky-400 hover:underline">mashtech-solutions ↗</a></div>
+            <div><button type="button" onclick="openTab('architect', 'audit')" class="text-emerald-400 hover:underline">Book Free 5s USB Audit →</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div><strong class="text-white">MASHTECH 777 (PTY) LTD</strong> • DURBAN, KWAZULU-NATAL</div>
+        <div class="text-[11px] text-platinum-500">ARCHITECTING INTELLIGENCE. SECURING INFRASTRUCTURE.</div>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function switchHeroConsole(tab) {
+      var isOdin = tab === 'odin';
+      document.getElementById('consoleOdinView').classList.toggle('hidden', !isOdin);
+      document.getElementById('consoleHeimdallView').classList.toggle('hidden', isOdin);
+      document.getElementById('tabOdinBtn').className = isOdin
+        ? 'px-2.5 py-1 rounded bg-sky-400 text-obsidian-950 font-bold transition'
+        : 'px-2.5 py-1 rounded text-platinum-300 hover:text-white transition';
+      document.getElementById('tabHeimdallBtn').className = !isOdin
+        ? 'px-2.5 py-1 rounded bg-amber-400 text-obsidian-950 font-bold transition'
+        : 'px-2.5 py-1 rounded text-platinum-300 hover:text-white transition';
+    }
+
+    var sectorsData = {
+      education: {
+        badge: 'INSTITUTIONAL & LAB CARE • R180 / ENDPOINT / MO',
+        title: 'Schools (SA-SAMS), K53 Training Centres & Computer Labs',
+        summary: 'Public and private schools hold thousands of learner and parent records on local SA-SAMS databases while fighting student lab clutter and ageing drives.',
+        bullets: [
+          'Automated SA-SAMS .mdb database backup & exposure verification',
+          'Nightly student lab & browser session resets for clean morning classes',
+          'Ransomware Canary tripwires & live EDR intrusion protection',
+          'Unlimited remote helpdesk + predictable per-PC budget (10+ PCs)'
+        ],
+        metricLabel: 'PRIMARY RISK MITIGATED',
+        metricValue: 'Unencrypted SA-SAMS .mdb & Lab Malware'
+      },
+      healthcare: {
+        badge: 'ENTERPRISE POPIA & PRIORITY • R250 / ENDPOINT / MO',
+        title: 'Medical, Dental, Optometry & Legal Practices',
+        summary: 'Special personal information under POPIA carries severe statutory penalties. We enforce endpoint encryption, strict access control, and 2-hour priority Durban response.',
+        bullets: [
+          'BitLocker OS encryption escrow, USB storage audits & local account password hygiene',
+          '24h/72h POPIA breach countdown telemetry & rogue RMM (AnyDesk/TeamViewer) blocking',
+          'Encrypted per-tenant credential vault & read-only client compliance portal',
+          'Priority 2-hour SLA response + quarterly on-site HEIMDALL™ POPIA re-audits'
+        ],
+        metricLabel: 'SLA RESPONSE TARGET',
+        metricValue: '< 2 Hours Priority Durban Dispatch'
+      },
+      retail: {
+        badge: 'BUSINESS STANDARD SLA • R200 / ENDPOINT / MO',
+        title: 'Retail Back-Offices, Fuel Forecourts & SME Offices',
+        summary: 'Built on real KZN forecourt and retail field experience—keeping back-office servers, POS links, routers, and NAS storage online during peak trading.',
+        bullets: [
+          'Predictive SMART hard-drive health alerts before catastrophic crash',
+          'Automated SAST overnight Windows & third-party software patching',
+          'Core router, switch, POS link & NAS uptime probes with instant alerting',
+          'Monthly Executive SLA PDF Health Report delivered to management'
+        ],
+        metricLabel: 'REMOTE RESOLUTION RATE',
+        metricValue: '85%+ Resolved in Minutes via Signed Shell'
+      },
+      turnkey: {
+        badge: 'TURNKEY DEPLOYMENT • MASHTECH 777 × IBE COMPUTER SOLUTIONS',
+        title: 'Complete Lab, Office & Network Infrastructure Rollouts',
+        summary: 'Single-vendor accountability from distributor procurement and bench burn-in to 6U rack termination, MikroTik 4-VLAN segmentation, and ODIN™ commissioning.',
+        bullets: [
+          'Full workstation, laptop, 6U cabinet, PoE+ switch, RAID-1 NAS & UPS supply',
+          'MikroTik 4-VLAN segmentation isolating public/learner traffic from business records',
+          'Zero-SaaS-overhead ODIN™ v5.0 agent deployment across every workstation',
+          'Combined day-shift hardware RMA dispatch + 24/7 autonomous NOC monitoring'
+        ],
+        metricLabel: 'PROVEN REFERENCE ARCHITECTURE',
+        metricValue: '30-Seat Turnkey Lab & VLAN Blueprint'
+      }
+    };
+
+    function selectSector(key) {
+      var d = sectorsData[key];
+      document.querySelectorAll('.sec-btn').forEach(function(btn) {
+        btn.className = 'sec-btn px-3.5 py-2 rounded bg-obsidian-850 border border-white/15 text-platinum-300 hover:text-white transition';
+      });
+      document.getElementById('secBtn-' + key).className = 'sec-btn px-3.5 py-2 rounded bg-platinum-100 text-obsidian-950 font-bold transition';
+
+      var bulletsHtml = d.bullets.map(function(b) {
+        return '<li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">✓</span><span>' + b + '</span></li>';
+      }).join('');
+
+      document.getElementById('sectorDisplay').innerHTML =
+        '<div class="grid lg:grid-cols-12 gap-8 items-center">' +
+          '<div class="lg:col-span-8 space-y-4">' +
+            '<div class="text-xs font-mono text-sky-400 font-bold">' + d.badge + '</div>' +
+            '<h3 class="text-2xl font-bold text-white">' + d.title + '</h3>' +
+            '<p class="text-sm text-platinum-300 leading-relaxed">' + d.summary + '</p>' +
+            '<ul class="grid sm:grid-cols-2 gap-3 pt-2 text-xs text-platinum-200">' + bulletsHtml + '</ul>' +
+          '</div>' +
+          '<div class="lg:col-span-4 bg-obsidian-950 border border-white/15 rounded-xl p-6 space-y-4 font-mono">' +
+            '<div class="text-[10px] text-platinum-400 uppercase">' + d.metricLabel + '</div>' +
+            '<div class="text-base font-bold text-white">' + d.metricValue + '</div>' +
+            '<div class="pt-3 border-t border-white/10">' +
+              '<a href="#audit" class="inline-block w-full text-center bg-sky-400 hover:bg-sky-300 text-obsidian-950 font-bold py-2.5 px-4 rounded text-xs transition">Scope This Deployment →</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    var heimdallRules = [
+      { id: 'db', label: 'Unprotected school (SA-SAMS) or client database files sitting on a shared drive', sev: 'CRITICAL', pts: 30, trigger: 'RAID-1 NAS Backup & ODIN Canary Guard' },
+      { id: 'def', label: 'Antivirus / Windows Defender switched off or out of date', sev: 'CRITICAL', pts: 25, trigger: 'Managed Endpoint Security & Playbook #03' },
+      { id: 'smb', label: 'Open office folders anyone on the Wi-Fi can access', sev: 'HIGH', pts: 20, trigger: 'MikroTik 4-VLAN Network Segmentation' },
+      { id: 'popia', label: 'Unprotected ID copies, medical records, or staff files (POPIA risk)', sev: 'HIGH', pts: 15, trigger: 'Access Control & BitLocker Encryption' },
+      { id: 'smart', label: 'Hard drive almost full or showing early signs of failure', sev: 'HIGH', pts: 15, trigger: 'NVMe SSD Upgrade & Overnight Hygiene' },
+      { id: 'ps2', label: 'Outdated Windows background tools hackers use to bypass security', sev: 'MEDIUM', pts: 10, trigger: 'Anti-Downgrade Hardening Policy (#14)' }
+    ];
+
+    function renderHeimdallMatrix() {
+      var container = document.getElementById('heimdallChecksList');
+      container.innerHTML = heimdallRules.map(function(r) {
+        var sevColor = r.sev === 'CRITICAL'
+          ? 'text-rose-400 border-rose-500/30 bg-rose-500/10'
+          : (r.sev === 'HIGH' ? 'text-amber-400 border-amber-500/30 bg-amber-500/10' : 'text-sky-400 border-sky-500/30 bg-sky-500/10');
+        return '<label class="flex items-center justify-between gap-3 p-3 rounded bg-obsidian-950 border border-white/10 hover:border-white/25 cursor-pointer transition">' +
+          '<div class="flex items-center gap-3">' +
+            '<input type="checkbox" value="' + r.id + '" onchange="recalcHeimdall()" class="h-check w-4 h-4 rounded accent-sky-400" />' +
+            '<span class="text-platinum-200">' + r.label + '</span>' +
+          '</div>' +
+          '<span class="shrink-0 font-mono text-[10px] px-2 py-0.5 rounded border ' + sevColor + '">-' + r.pts + ' PTS</span>' +
+        '</label>';
+      }).join('');
+    }
+
+    function recalcHeimdall() {
+      var checked = Array.from(document.querySelectorAll('.h-check:checked')).map(function(el) { return el.value; });
+      var score = 100;
+      var triggers = [];
+      heimdallRules.forEach(function(r) {
+        if (checked.indexOf(r.id) !== -1) {
+          score -= r.pts;
+          triggers.push(r.trigger);
+        }
+      });
+      score = Math.max(10, score);
+
+      var scoreEl = document.getElementById('heimdallScoreDisplay');
+      scoreEl.textContent = score + ' / 100';
+      scoreEl.className = score >= 80
+        ? 'text-2xl font-extrabold text-emerald-400'
+        : (score >= 55 ? 'text-2xl font-extrabold text-amber-400' : 'text-2xl font-extrabold text-rose-400');
+
+      var riskPct = Math.min(100, Math.max(8, 100 - score));
+      var barEl = document.getElementById('heimdallRiskBar');
+      var lblEl = document.getElementById('heimdallRiskLabel');
+      if (barEl && lblEl) {
+        barEl.style.width = riskPct + '%';
+        if (score >= 80) {
+          barEl.className = 'chart-bar h-full bg-emerald-400';
+          lblEl.className = 'text-emerald-400 font-bold';
+          lblEl.textContent = 'LOW RISK (' + (100 - score) + '% EXPOSURE)';
+        } else if (score >= 55) {
+          barEl.className = 'chart-bar h-full bg-amber-400';
+          lblEl.className = 'text-amber-400 font-bold';
+          lblEl.textContent = 'ELEVATED (' + (100 - score) + '% EXPOSURE)';
+        } else {
+          barEl.className = 'chart-bar h-full bg-rose-500';
+          lblEl.className = 'text-rose-400 font-bold';
+          lblEl.textContent = 'CRITICAL POPIA EXPOSURE (' + (100 - score) + '%)';
+        }
+      }
+      var summaryEl = document.getElementById('heimdallTriggerSummary');
+      if (triggers.length === 0) {
+        summaryEl.innerHTML = 'Baseline clean (100/100). Tick any vulnerability above to view the exact automated remediation trigger.';
+      } else {
+        summaryEl.innerHTML = '<div class="text-sky-400 font-bold mb-1">AUTOMATED REMEDIATION & QUOTE TRIGGERS:</div>' +
+          triggers.map(function(t) { return '<div>• ' + t + '</div>'; }).join('');
+      }
+    }
+
+    var calcState = { rate: 200, name: 'Business Standard SLA' };
+
+    function setCalcTier(rate, name) {
+      calcState = { rate: rate, name: name };
+      [180, 200, 250].forEach(function(r) {
+        var btn = document.getElementById('tierBtn-' + r);
+        if (r === rate) {
+          btn.className = 'tier-btn p-2.5 rounded border-2 border-sky-400 bg-sky-400/10 text-left transition';
+          btn.querySelector('div').className = 'font-bold text-sky-400';
+        } else {
+          btn.className = 'tier-btn p-2.5 rounded border border-white/15 bg-obsidian-950 text-left hover:border-white/40 transition';
+          btn.querySelector('div').className = 'font-bold text-white';
+        }
+      });
+      updateSlaCalc();
+    }
+
+    function updateSlaCalc() {
+      var pcs = parseInt(document.getElementById('calcPcSlider').value, 10);
+      var total = pcs * calcState.rate;
+      document.getElementById('calcPcLabel').textContent = pcs + ' Endpoints';
+      document.getElementById('calcTierName').textContent = calcState.name;
+      document.getElementById('calcRateText').textContent = pcs + ' × R' + calcState.rate;
+      document.getElementById('calcTotalExcl').textContent = 'R ' + total.toLocaleString('en-ZA');
+    }
+
+    function prefillAuditFromCalc() {
+      var pcs = document.getElementById('calcPcSlider').value;
+      document.getElementById('fSeats').value = pcs + ' Endpoints';
+      var scopeSel = document.getElementById('fScope');
+      for (var i = 0; i < scopeSel.options.length; i++) {
+        if (scopeSel.options[i].value.indexOf('R' + calcState.rate) !== -1) {
+          scopeSel.selectedIndex = i;
+          break;
+        }
+      }
+    }
+
+    document.getElementById('consultationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var name = document.getElementById('fName').value.trim();
+      var org = document.getElementById('fOrg').value.trim();
+      var phone = document.getElementById('fPhone').value.trim();
+      var loc = document.getElementById('fLocation').value.trim();
+      var scope = document.getElementById('fScope').value;
+      var seats = document.getElementById('fSeats').value.trim();
+
+      var msg = 'Hi Vusi (MashTech 777), I would like to schedule a diagnostic / consultation.%0A%0A' +
+        '*Name:* ' + encodeURIComponent(name) + '%0A' +
+        '*Organization:* ' + encodeURIComponent(org) + '%0A' +
+        '*Phone:* ' + encodeURIComponent(phone) + '%0A' +
+        '*Area:* ' + encodeURIComponent(loc) + '%0A' +
+        '*Scope:* ' + encodeURIComponent(scope) + '%0A' +
+        '*Scale:* ' + encodeURIComponent(seats);
+
+      window.open('https://wa.me/27828837718?text=' + msg, '_blank');
+    });
+
+    function sendViaEmail() {
+      var name = document.getElementById('fName').value.trim() || 'Prospective Client';
+      var org = document.getElementById('fOrg').value.trim() || 'Organization';
+      var phone = document.getElementById('fPhone').value.trim();
+      var loc = document.getElementById('fLocation').value.trim();
+      var scope = document.getElementById('fScope').value;
+      var seats = document.getElementById('fSeats').value.trim();
+
+      var subject = encodeURIComponent('MashTech 777 Inquiry: ' + scope + ' — ' + org);
+      var body = encodeURIComponent(
+        'Name: ' + name + '\nOrganization: ' + org + '\nPhone: ' + phone + '\nLocation: ' + loc + '\nScope: ' + scope + '\nScale: ' + seats
+      );
+      window.location.href = 'mailto:vusik777@https://gmail.com' + subject + '&body=' + body;
+    }
+
+    function downloadVCard() {
+      var vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Khumalo;Vusi;;;',
+        'FN:Vusi Khumalo — MashTech 777',
+        'ORG:MashTech 777 (Pty) Ltd',
+        'TITLE:Founder & Systems Architect | BSc Computer Science',
+        'TEL;TYPE=CELL,VOICE:+27828837718',
+        'EMAIL;TYPE=PREF,INTERNET:vusik777@gmail.com',
+        'URL:https://github.com',
+        'ADR;TYPE=WORK:;;Durban;KwaZulu-Natal;;South Africa',
+        'NOTE:Architecting Intelligence. Securing Infrastructure. Ex-Vodacom Siebel L3 DevOps/SQL, Zero-Trust RMM (ODIN v5.0), POPIA Threat Audits (HEIMDALL v2.5), Field Systems Engineering & MashTech BioCoach.',
+        'END:VCARD'
+      ].join('\n');
+
+      var blob = new Blob([vcard], { type: 'text/vcard' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'Vusi_Khumalo_MashTech_777.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    selectSector('education');
+
+
+    function setCopyMode(mode) {
+      var isEng = mode === 'engineer';
+      document.querySelectorAll('.biz-copy').forEach(function(el) { el.classList.toggle('hidden', isEng); });
+      document.querySelectorAll('.eng-copy').forEach(function(el) { el.classList.toggle('hidden', !isEng); });
+      var bizBtn = document.getElementById('copyBtn-business');
+      var engBtn = document.getElementById('copyBtn-engineer');
+      if (bizBtn && engBtn) {
+        bizBtn.className = !isEng
+          ? 'px-2.5 py-1 rounded bg-sky-400/15 border border-sky-400/40 text-sky-300 font-bold tracking-wider transition'
+          : 'px-2.5 py-1 rounded border border-transparent text-platinum-400 hover:text-white tracking-wider transition';
+        engBtn.className = isEng
+          ? 'px-2.5 py-1 rounded bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 font-bold tracking-wider transition'
+          : 'px-2.5 py-1 rounded border border-transparent text-platinum-400 hover:text-white tracking-wider transition';
+      }
+    }
+
+    function openTab(viewName, scrollTargetId) {
+      document.querySelectorAll('.tab-view').forEach(function(sec) {
+        sec.classList.toggle('hidden', sec.getAttribute('data-view') !== viewName);
+      });
+      document.querySelectorAll('.nav-tab').forEach(function(btn) {
+        var active = btn.getAttribute('data-tab') === viewName;
+        if (active) {
+          btn.classList.add('bg-white/10', 'text-white', 'font-bold');
+          btn.classList.remove('text-platinum-300');
+        } else {
+          btn.classList.remove('bg-white/10', 'text-white', 'font-bold');
+          btn.classList.add('text-platinum-300');
+        }
+      });
+      if (history.replaceState) { history.replaceState(null, '', '#' + viewName); }
+      if (scrollTargetId) {
+        setTimeout(function() {
+          var el = document.getElementById(scrollTargetId);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileDrawer() {
+      var drawer = document.getElementById('mobileNavDrawer');
+      var isHidden = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !isHidden);
+      document.getElementById('menuIconOpen').classList.toggle('hidden', isHidden);
+      document.getElementById('menuIconClose').classList.toggle('hidden', !isHidden);
+    }
+
+    function setAudienceMode(mode) {
+      var isRmm = mode === 'rmm';
+      var rmmBtn = document.getElementById('modeBtn-rmm');
+      var studioBtn = document.getElementById('modeBtn-studio');
+      if (isRmm) {
+        rmmBtn.className = 'px-2.5 py-1 rounded bg-sky-400/15 border border-sky-400/40 text-sky-300 font-bold tracking-wider transition';
+        studioBtn.className = 'px-2.5 py-1 rounded border border-transparent text-platinum-400 hover:text-white tracking-wider transition';
+        document.getElementById('heroHeadline').textContent = 'ARCHITECTING INTELLIGENCE. SECURING INFRASTRUCTURE.';
+        openTab('overview');
+      } else {
+        studioBtn.className = 'px-2.5 py-1 rounded bg-emerald-400/15 border border-emerald-400/40 text-emerald-300 font-bold tracking-wider transition';
+        rmmBtn.className = 'px-2.5 py-1 rounded border border-transparent text-platinum-400 hover:text-white tracking-wider transition';
+        document.getElementById('heroHeadline').textContent = 'BESPOKE AI ENGINES. HIGH-CONCURRENCY SYSTEMS.';
+        openTab('ventures');
+      }
+    }
+
+    function toggleFooterAcc(id) {
+      var panel = document.getElementById(id);
+      var icon = document.getElementById('icon-' + id);
+      var isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !isHidden);
+      if (icon) icon.textContent = isHidden ? '−' : '+';
+    }
+
+    var origSelectSector = selectSector;
+    selectSector = function(key) {
+      origSelectSector(key);
+      var scopeLink = document.querySelector('#sectorDisplay a[href="#audit"]');
+      if (scopeLink) {
+        scopeLink.setAttribute('href', 'javascript:void(0)');
+        scopeLink.setAttribute('onclick', "openTab('architect', 'audit')");
+      }
+    };
+
+    (function initHashTab() {
+      var h = (window.location.hash || '').replace('#', '');
+      var valid = ['overview', 'pillars', 'sectors', 'simulator', 'ventures', 'architect'];
+      if (valid.indexOf(h) !== -1) { openTab(h); }
+      else if (h === 'audit') { openTab('architect', 'audit'); }
+    })();
+
+    renderHeimdallMatrix();
+    updateSlaCalc();
+  </script>
+</body>
+</html>
